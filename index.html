@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17212b">
+<meta name="description" content="Math Escape – O Desafio dos Enigmas. Jogo educacional de investigação e raciocínio matemático.">
+<meta name="color-scheme" content="dark">
+<title>Math Escape – O Desafio dos Enigmas</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+<main id="app">
+<section id="menu-screen" class="screen active">
+  <header class="brand"><div class="brand-mark">∑</div><p class="eyebrow">UMA AVENTURA MATEMÁTICA</p><h1>Math <span>Escape</span></h1><p class="subtitle">O Desafio dos Enigmas</p></header>
+  <div class="menu-library" aria-hidden="true">
+    <div class="library-window"><span>✦</span><span>✧</span><span>✦</span></div>
+    <div class="shelf shelf-a"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="shelf shelf-b"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="desk"><div class="book book-one"></div><div class="book book-two"></div><div class="candle">♨</div></div><div class="door"><div class="door-rune">?</div><div class="door-knob"></div></div>
+  </div>
+  <div class="menu-actions"><button class="button primary" id="start-button">Iniciar aventura <span>→</span></button><button class="button ghost" id="how-button">Como jogar</button><button class="button ghost" id="about-button">Sobre / Créditos</button></div>
+  <p class="menu-note">Cinco provas. Um segredo. Você consegue escapar?</p>
+</section>
+
+<section id="setup-screen" class="screen">
+  <button class="back-button" data-screen="menu-screen">← Voltar</button>
+  <div class="panel setup-panel"><p class="eyebrow">ANTES DE ENTRAR</p><h2>Prepare sua aventura</h2>
+    <label for="player-name">Como devemos chamar você?</label><input id="player-name" maxlength="18" placeholder="Digite seu nome ou apelido" autocomplete="off">
+    <h3>Escolha o nível do desafio</h3>
+    <div class="difficulty-grid">
+      <button class="difficulty-card selected" data-level="facil"><span class="difficulty-icon">🗝️</span><strong>Fácil</strong><small>Uma boa porta de entrada.</small></button>
+      <button class="difficulty-card" data-level="medio"><span class="difficulty-icon">📜</span><strong>Médio</strong><small>Investigue com atenção.</small></button>
+      <button class="difficulty-card" data-level="dificil"><span class="difficulty-icon">🔮</span><strong>Difícil</strong><small>Para mentes persistentes.</small></button>
+    </div>
+    <button class="button primary full" id="enter-library">Entrar na biblioteca <span>→</span></button>
+  </div>
+</section>
+
+<section id="hall-screen" class="screen game-screen">
+<header class="game-header"><div class="mini-brand"><span>∑</span> MATH ESCAPE</div><div class="player-chip">Explorador: <strong id="header-player">Visitante</strong></div>
+<div class="header-tools"><button class="icon-button" id="music-toggle" title="Música ambiente">♫</button><button class="icon-button" id="sound-toggle" title="Efeitos sonoros">🔊</button><button class="icon-button" id="rules-button" title="Instruções">?</button></div></header>
+<div class="progress-wrap"><div class="progress-label"><span id="stage-label">PRÓLOGO · O GRANDE SALÃO</span><span id="progress-text">0 de 3 descobertas</span></div><div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div></div>
+<div class="hall-layout">
+<section class="scene-card"><div class="scene-topline"><span class="location-dot"></span> BIBLIOTECA ANTIGA <span class="scene-coord">ALA CENTRAL</span></div>
+<div class="scene-art" id="scene-art">
+  <div class="arch arch-left"></div><div class="arch arch-right"></div><div class="window-glow"><span>✧</span><span>✦</span><span>✧</span></div>
+  <div class="wall-shelf shelf-left"><b></b><b></b><b></b><b></b><b></b><b></b></div><div class="wall-shelf shelf-right"><b></b><b></b><b></b><b></b><b></b><b></b></div><div class="floor-grid"></div>
+  <div class="desk-object"><div class="desk-top"></div><div class="desk-leg"></div><div class="desk-paper"></div></div>
+  <button class="hotspot hotspot-desk" data-object="desk" aria-label="Examinar a escrivaninha"><span>✧</span><small>Escrivaninha</small></button>
+  <button class="hotspot hotspot-book" data-object="book" aria-label="Examinar o livro antigo"><span>✦</span><small>Livro</small></button>
+  <button class="hotspot hotspot-map" data-object="map" aria-label="Examinar o mapa escondido"><span>🗺</span><small>Mapa</small></button>
+  <button class="hotspot hotspot-door" data-object="door" aria-label="Examinar a porta"><span>?</span><small>Porta</small></button>
+  <div class="scene-caption">A biblioteca guarda mais do que livros...</div>
+</div><div class="scene-hint"><span>✦</span> Clique nos objetos destacados para examiná-los.</div></section>
+<aside class="side-panel">
+  <div class="side-card"><div class="side-title"><span>✧</span> DIÁRIO DE INVESTIGAÇÃO</div><p id="story-text">A porta se fechou atrás de você. Examine a biblioteca e encontre a primeira pista.</p><div class="story-author">— Uma mensagem na poeira</div></div>
+  <div class="side-card inventory-card"><div class="side-title"><span>▣</span> INVENTÁRIO <span class="inventory-count" id="inventory-count">0/4</span></div><div id="inventory-items" class="inventory-items"><div class="inventory-empty">Sua mochila está vazia.</div></div></div>
+  <div class="side-card score-card"><div class="score-line"><span>PONTUAÇÃO</span><strong id="score-value">0</strong></div><div class="score-line"><span>PISTAS ENCONTRADAS</span><strong id="clue-count">0</strong></div><div class="score-line"><span>ENIGMA RESOLVIDO</span><strong id="puzzle-status">Não</strong></div></div>
+</aside></div>
+<footer class="game-footer"><span>Math Escape · Versão 1.0</span><button id="restart-button">Reiniciar aventura</button></footer>
+</section>
+</main>
+
+
+<section id="phase1-screen" class="screen game-screen phase-screen">
+  <header class="game-header"><div class="mini-brand"><span>∑</span> MATH ESCAPE</div><div class="player-chip">Explorador: <strong id="phase-player">Visitante</strong></div><div class="header-tools"><button class="icon-button" id="phase1-music" title="Música ambiente">♫</button><button class="icon-button" id="phase-sound" title="Efeitos sonoros">🔊</button><button class="icon-button" id="phase-rules" title="Instruções">?</button></div></header>
+  <div class="progress-wrap"><div class="progress-label"><span>FASE 1 · O CÓDIGO NUMÉRICO</span><span id="phase-progress-text">0 de 3 mecanismos</span></div><div class="progress-track"><div class="progress-fill" id="phase-progress-fill" style="width:0%"></div></div></div>
+  <div class="phase-intro"><div><p class="eyebrow">ALA DOS NÚMEROS</p><h2>A Sala dos Números</h2><p>Três mecanismos protegem a passagem. Descubra as regularidades e decifre os códigos.</p></div><div class="phase-score"><small>PONTUAÇÃO</small><strong id="phase-score">0</strong></div></div>
+  <div class="station-grid">
+    <button class="station-card" data-station="sequence"><span class="station-icon">🔐</span><span class="station-tag">MECANISMO 01</span><strong>O Cofre das Sequências</strong><small>Investigue padrões e descubra o próximo termo.</small><span class="station-status" id="status-sequence">Ainda trancado</span></button>
+    <button class="station-card" data-station="symbols"><span class="station-icon">📚</span><span class="station-tag">MECANISMO 02</span><strong>A Estante dos Símbolos</strong><small>Relacione símbolos, valores e operações.</small><span class="station-status" id="status-symbols">Ainda trancado</span></button>
+    <button class="station-card" data-station="vault"><span class="station-icon">🧩</span><span class="station-tag">MECANISMO 03</span><strong>O Painel dos Algarismos</strong><small>Use pistas para descobrir um número secreto.</small><span class="station-status" id="status-vault">Ainda trancado</span></button>
+  </div>
+  <div class="phase-bottom"><p id="phase-narrative">Uma inscrição diz: “A ordem dos números revela a ordem dos caminhos”.</p><button class="button ghost" id="return-hall">← Voltar ao Grande Salão</button></div>
+</section>
+
+<section id="phase2-screen" class="screen game-screen phase-screen">
+  <header class="game-header"><div class="mini-brand"><span>∑</span> MATH ESCAPE</div><div class="player-chip">Explorador: <strong id="phase2-player">Visitante</strong></div><div class="header-tools"><button class="icon-button" id="phase2-music" title="Música ambiente">♫</button><button class="icon-button" id="phase2-sound" title="Efeitos sonoros">🔊</button><button class="icon-button" id="phase2-rules" title="Instruções">?</button></div></header>
+  <div class="progress-wrap"><div class="progress-label"><span>FASE 2 · A SALA DA LÓGICA</span><span id="phase2-progress-text">0 de 3 enigmas</span></div><div class="progress-track"><div class="progress-fill" id="phase2-progress-fill" style="width:0%"></div></div></div>
+  <div class="phase-intro"><div><p class="eyebrow">ALA DAS DEDUÇÕES</p><h2>A Sala da Lógica</h2><p>Observe as pistas, compare afirmações e descubra o que necessariamente pode ser concluído.</p></div><div class="phase-score"><small>PONTUAÇÃO</small><strong id="phase2-score">0</strong></div></div>
+  <div class="logic-story"><span>🕯️</span><div><strong>O guardião deixou uma mensagem</strong><p>“Nem tudo que parece verdadeiro é. Não adivinhe: investigue. Uma conclusão só é segura quando as pistas a sustentam.”</p></div></div>
+  <div class="station-grid">
+    <button class="station-card logic-card" data-logic="statements"><span class="station-icon">⚖️</span><span class="station-tag">ENIGMA 01</span><strong>As Três Inscrições</strong><small>Analise afirmações e identifique a única conclusão compatível com as pistas.</small><span class="station-status" id="logic-status-statements">Pista não resolvida</span></button>
+    <button class="station-card logic-card" data-logic="ordering"><span class="station-icon">🗝️</span><span class="station-tag">ENIGMA 02</span><strong>A Ordem dos Guardiões</strong><small>Organize personagens a partir de relações e restrições.</small><span class="station-status" id="logic-status-ordering">Pista não resolvida</span></button>
+    <button class="station-card logic-card" data-logic="truth"><span class="station-icon">🔎</span><span class="station-tag">ENIGMA 03</span><strong>O Código da Verdade</strong><small>Use afirmações verdadeiras e falsas para encontrar o código.</small><span class="station-status" id="logic-status-truth">Pista não resolvida</span></button>
+  </div>
+  <div class="phase-bottom"><p id="phase2-narrative">Três enigmas separam você do próximo corredor.</p><button class="button ghost" id="phase2-back">← Voltar à Sala dos Números</button></div>
+</section>
+
+
+<section id="phase3-screen" class="screen game-screen phase-screen">
+  <header class="game-header"><div class="mini-brand"><span>∑</span> MATH ESCAPE</div><div class="player-chip">Explorador: <strong id="phase3-player">Visitante</strong></div><div class="header-tools"><button class="icon-button" id="phase3-music" title="Música ambiente">♫</button><button class="icon-button" id="phase3-sound" title="Efeitos sonoros">🔊</button><button class="icon-button" id="phase3-rules" title="Instruções">?</button></div></header>
+  <div class="progress-wrap"><div class="progress-label"><span>FASE 3 · O LABORATÓRIO MATEMÁTICO</span><span id="phase3-progress-text">0 de 3 experimentos</span></div><div class="progress-track"><div class="progress-fill" id="phase3-progress-fill" style="width:0%"></div></div></div>
+  <div class="phase-intro"><div><p class="eyebrow">ALA DOS EXPERIMENTOS</p><h2>O Laboratório Matemático</h2><p>Reative os equipamentos, interprete os resultados e resolva os problemas que mantêm o laboratório em funcionamento.</p></div><div class="phase-score"><small>PONTUAÇÃO</small><strong id="phase3-score">0</strong></div></div>
+  <div class="logic-story"><span>⚗️</span><div><strong>O diário do cientista</strong><p>“Os equipamentos não respondem a palpites. Registre os dados, escolha as operações adequadas e confira se o resultado faz sentido.”</p></div></div>
+  <div class="station-grid">
+    <button class="station-card lab-card" data-lab="bench"><span class="station-icon">🧮</span><span class="station-tag">EXPERIMENTO 01</span><strong>A Bancada de Cálculo</strong><small>Combine operações e descubra o valor que ativa o painel.</small><span class="station-status" id="lab-status-bench">Equipamento desligado</span></button>
+    <button class="station-card lab-card" data-lab="balance"><span class="station-icon">⚖️</span><span class="station-tag">EXPERIMENTO 02</span><strong>A Câmara de Equilíbrio</strong><small>Use relações entre quantidades para equilibrar a balança.</small><span class="station-status" id="lab-status-balance">Equipamento desligado</span></button>
+    <button class="station-card lab-card" data-lab="mixture"><span class="station-icon">🧪</span><span class="station-tag">EXPERIMENTO 03</span><strong>A Mistura Misteriosa</strong><small>Resolva uma situação-problema com dados do laboratório.</small><span class="station-status" id="lab-status-mixture">Equipamento desligado</span></button>
+  </div>
+  <div class="phase-bottom"><p id="phase3-narrative">As máquinas aguardam os resultados dos três experimentos.</p><button class="button ghost" id="phase3-back">← Voltar à Sala da Lógica</button></div>
+</section>
+
+
+<section id="phase4-screen" class="screen game-screen phase-screen">
+  <header class="game-header"><div class="mini-brand"><span>∑</span> MATH ESCAPE</div><div class="player-chip">Explorador: <strong id="phase4-player">Visitante</strong></div><div class="header-tools"><button class="icon-button" id="phase4-music" title="Música ambiente">♫</button><button class="icon-button" id="phase4-sound" title="Efeitos sonoros">🔊</button><button class="icon-button" id="phase4-rules" title="Instruções">?</button></div></header>
+  <div class="progress-wrap"><div class="progress-label"><span>FASE 4 · A CÂMARA GEOMÉTRICA</span><span id="phase4-progress-text">0 de 3 desafios</span></div><div class="progress-track"><div class="progress-fill" id="phase4-progress-fill" style="width:0%"></div></div></div>
+  <div class="phase-intro"><div><p class="eyebrow">ALA DAS FORMAS</p><h2>A Câmara Geométrica</h2><p>Mosaicos, espelhos e passagens escondem as pistas. Observe as figuras, imagine movimentos e use as propriedades geométricas para avançar.</p></div><div class="phase-score"><small>PONTUAÇÃO</small><strong id="phase4-score">0</strong></div></div>
+  <div class="logic-story geometry-story"><span>🔷</span><div><strong>O enigma do arquiteto</strong><p>“As pedras guardam formas, os espelhos revelam simetrias e cada medida tem seu lugar. Não basta olhar: é preciso perceber relações.”</p></div></div>
+  <div class="station-grid">
+    <button class="station-card geometry-card" data-geometry="mosaic"><span class="station-icon">▦</span><span class="station-tag">DESAFIO 01</span><strong>O Mosaico Antigo</strong><small>Investigue uma malha e conte quantos quadrados diferentes ela contém.</small><span class="station-status" id="geometry-status-mosaic">Mosaico incompleto</span></button>
+    <button class="station-card geometry-card" data-geometry="mirror"><span class="station-icon">🪞</span><span class="station-tag">DESAFIO 02</span><strong>O Espelho da Simetria</strong><small>Encontre o eixo que divide a figura em duas partes correspondentes.</small><span class="station-status" id="geometry-status-mirror">Espelho apagado</span></button>
+    <button class="station-card geometry-card" data-geometry="passage"><span class="station-icon">🚪</span><span class="station-tag">DESAFIO 03</span><strong>A Passagem das Medidas</strong><small>Calcule o contorno da câmara para liberar a última porta.</small><span class="station-status" id="geometry-status-passage">Porta selada</span></button>
+  </div>
+  <div class="phase-bottom"><p id="phase4-narrative">A luz atravessa vitrais coloridos. Três mecanismos geométricos bloqueiam a saída.</p><button class="button ghost" id="phase4-back">← Voltar ao Laboratório</button></div>
+</section>
+
+
+<section id="phase5-screen" class="screen game-screen phase-screen">
+  <header class="game-header"><div class="mini-brand"><span>∑</span> MATH ESCAPE</div><div class="player-chip">Explorador: <strong id="phase5-player">Visitante</strong></div><div class="header-tools"><button class="icon-button" id="phase5-music" title="Música ambiente">♫</button><button class="icon-button" id="phase5-sound" title="Efeitos sonoros">🔊</button><button class="icon-button" id="phase5-rules" title="Instruções">?</button></div></header>
+  <div class="progress-wrap"><div class="progress-label"><span>FASE 5 · O ENIGMA FINAL</span><span id="phase5-progress-text">0 de 3 selos</span></div><div class="progress-track"><div class="progress-fill" id="phase5-progress-fill" style="width:0%"></div></div></div>
+  <div class="phase-intro"><div><p class="eyebrow">O CORAÇÃO DA BIBLIOTECA</p><h2>O Enigma Final</h2><p>Você chegou ao centro da biblioteca. Recupere tudo o que aprendeu: padrões, dedução, operações e geometria. Três selos protegem a saída.</p></div><div class="phase-score"><small>PONTUAÇÃO</small><strong id="phase5-score">0</strong></div></div>
+  <div class="final-story"><div class="final-emblem">✧</div><div><strong>A mensagem do último guardião</strong><p>“Uma resposta isolada abre uma fechadura. O conhecimento conectado abre caminhos. Reúna as pistas e prove que está pronto para sair.”</p></div></div>
+  <div class="station-grid final-grid">
+    <button class="station-card final-card" data-final="pattern"><span class="station-icon">🔢</span><span class="station-tag">SELO 01</span><strong>O Ritmo dos Números</strong><small>Reconheça a regularidade escondida na sequência.</small><span class="station-status" id="final-status-pattern">Selo adormecido</span></button>
+    <button class="station-card final-card" data-final="deduction"><span class="station-icon">🧠</span><span class="station-tag">SELO 02</span><strong>A Última Dedução</strong><small>Use as afirmações do guardião para localizar a chave.</small><span class="station-status" id="final-status-deduction">Selo adormecido</span></button>
+    <button class="station-card final-card" data-final="masterkey"><span class="station-icon">🗝️</span><span class="station-tag">SELO 03</span><strong>A Chave Mestra</strong><small>Combine perímetro e operações para revelar o código final.</small><span class="station-status" id="final-status-masterkey">Selo adormecido</span></button>
+  </div>
+  <div class="phase-bottom"><p id="phase5-narrative">Os três selos aguardam sua solução. Cada um reúne uma parte da jornada.</p><button class="button ghost" id="phase5-back">← Voltar à Câmara Geométrica</button></div>
+</section>
+
+<section id="victory-screen" class="screen game-screen victory-screen">
+  <div class="victory-content"><div class="victory-crown">✦</div><p class="eyebrow">MISSÃO CONCLUÍDA</p><h1>A biblioteca está livre!</h1><p class="victory-lead">As portas se abriram. Você transformou pistas em conhecimento e encontrou a saída.</p><div class="victory-seal">∑</div><div class="victory-stats"><div><small>EXPLORADOR</small><strong id="victory-player">—</strong></div><div><small>PONTUAÇÃO FINAL</small><strong id="victory-score">0</strong></div><div><small>SELOS CONQUISTADOS</small><strong>3/3</strong></div></div><div class="victory-message"><strong>O verdadeiro segredo da biblioteca</strong><p>Matemática é observar, questionar, estabelecer relações e persistir. Cada desafio foi uma oportunidade de pensar.</p></div><div class="victory-actions"><button class="button primary" id="victory-replay">Jogar novamente ↻</button><button class="button ghost" id="victory-credits">Ver créditos</button></div><p class="victory-footer">Math Escape · O Desafio dos Enigmas · Versão 1.0</p></div>
+</section>
+
+<div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal">
+<button class="modal-close" id="modal-close" aria-label="Fechar">×</button><div class="modal-symbol" id="modal-symbol">✧</div><p class="eyebrow" id="modal-eyebrow">BIBLIOTECA ANTIGA</p><h2 id="modal-title">Uma descoberta</h2><div id="modal-content" class="modal-content"></div><div id="modal-actions" class="modal-actions"></div>
+</div></div>
+<script src="js/challenges.js"></script><script src="js/interface.js"></script><script src="js/game.js"></script><script src="js/main.js"></script><script src="js/phase1.js"></script><script src="js/phase1-game.js"></script><script src="js/phase2.js"></script><script src="js/phase2-game.js"></script><script src="js/phase3.js"></script><script src="js/phase3-game.js"></script><script src="js/phase4.js"></script><script src="js/phase4-game.js"></script><script src="js/phase5.js"></script><script src="js/phase5-game.js"></script>
+</body></html>

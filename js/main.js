@@ -1,0 +1,38 @@
+
+document.addEventListener("DOMContentLoaded",()=>{
+ const $=id=>document.getElementById(id);let selectedLevel="facil";
+ $("start-button").addEventListener("click",()=>GameUI.showScreen("setup-screen"));
+ $("how-button").addEventListener("click",()=>GameUI.modal({title:"Como jogar",symbol:"📖",content:"<p>Você está preso em uma biblioteca misteriosa. Explore os objetos destacados, leia as mensagens e reúna pistas.</p><ul><li>Examine escrivaninha, livro e mapa no Grande Salão.</li><li>Use o pergaminho para abrir a porta.</li><li>Na Sala dos Números, resolva três mecanismos.</li><li>Na Sala da Lógica, investigue três enigmas.</li><li>No Laboratório Matemático, reative três experimentos.</li><li>Na Câmara Geométrica, explore mosaicos, simetria e medidas.</li><li>No Enigma Final, conquiste os três selos para escapar.</li><li>Respostas incorretas permitem novas tentativas. As dicas custam 10 pontos nas fases anteriores e 15 pontos no Enigma Final.</li></ul>",actions:[{label:"Entendi",primary:true}]}));
+ $("about-button").addEventListener("click",()=>GameUI.modal({title:"Sobre / Créditos",symbol:"∑",content:"<p><strong>Math Escape – O Desafio dos Enigmas</strong></p><p>Recurso Educacional Digital para o desenvolvimento do raciocínio lógico, da investigação e da resolução de problemas matemáticos.</p><p><strong>Idealização e concepção pedagógica:</strong><br>Lucas Cavalcanti Cruz</p><p><strong>Desenvolvimento:</strong><br>Lucas Cavalcanti Cruz e ChatGPT (Renato)</p><div class='note'>Versão 1.0 · 2026</div>",actions:[{label:"Fechar",primary:true}]}));
+ document.querySelectorAll(".back-button").forEach(b=>b.addEventListener("click",()=>GameUI.showScreen(b.dataset.screen)));
+ document.querySelectorAll(".difficulty-card").forEach(card=>card.addEventListener("click",()=>{document.querySelectorAll(".difficulty-card").forEach(c=>c.classList.remove("selected"));card.classList.add("selected");selectedLevel=card.dataset.level;}));
+ $("enter-library").addEventListener("click",()=>MathEscapeGame.start($("player-name").value.trim(),selectedLevel));
+ document.querySelectorAll(".hotspot").forEach(b=>b.addEventListener("click",()=>MathEscapeGame.examine(b.dataset.object)));
+ document.querySelectorAll(".station-card[data-station]").forEach(b=>b.addEventListener("click",()=>MathEscapePhase1Game.open(b.dataset.station)));
+ document.querySelectorAll(".station-card[data-lab]").forEach(b=>b.addEventListener("click",()=>MathEscapePhase3Game.open(b.dataset.lab)));
+ document.querySelectorAll(".station-card[data-geometry]").forEach(b=>b.addEventListener("click",()=>MathEscapePhase4Game.open(b.dataset.geometry)));
+ document.querySelectorAll(".station-card[data-final]").forEach(b=>b.addEventListener("click",()=>MathEscapePhase5Game.open(b.dataset.final)));
+ document.querySelectorAll(".station-card[data-logic]").forEach(b=>b.addEventListener("click",()=>MathEscapePhase2Game.open(b.dataset.logic)));
+ $("return-hall").addEventListener("click",()=>GameUI.showScreen("hall-screen"));
+ $("phase2-back").addEventListener("click",()=>GameUI.showScreen("phase1-screen"));
+ $("phase3-back").addEventListener("click",()=>GameUI.showScreen("phase2-screen"));
+ $("phase4-back").addEventListener("click",()=>GameUI.showScreen("phase3-screen"));
+ $("phase5-back").addEventListener("click",()=>GameUI.showScreen("phase4-screen"));
+ $("phase5-sound").addEventListener("click",()=>MathEscapeGame.toggleSound());
+ $("phase5-rules").addEventListener("click",()=>$("how-button").click());
+ $("victory-replay").addEventListener("click",()=>GameUI.showScreen("setup-screen"));
+ $("victory-credits").addEventListener("click",()=>$ ("about-button").click());
+ $("phase4-sound").addEventListener("click",()=>MathEscapeGame.toggleSound());
+ $("phase4-rules").addEventListener("click",()=>$("how-button").click());
+ $("phase3-sound").addEventListener("click",()=>MathEscapeGame.toggleSound());
+ $("phase3-rules").addEventListener("click",()=>$("how-button").click());
+ $("phase-sound").addEventListener("click",()=>MathEscapeGame.toggleSound());
+ $("phase2-sound").addEventListener("click",()=>MathEscapeGame.toggleSound());
+ $("phase-rules").addEventListener("click",()=>$("how-button").click());$("phase2-rules").addEventListener("click",()=>$("how-button").click());
+ $("modal-close").addEventListener("click",()=>GameUI.closeModal());$("modal-backdrop").addEventListener("click",e=>{if(e.target.id==="modal-backdrop")GameUI.closeModal();});
+ ["music-toggle","phase1-music","phase2-music","phase3-music","phase4-music","phase5-music"].forEach(id=>$(id)?.addEventListener("click",()=>MathEscapeGame.toggleMusic()));
+ $("sound-toggle").addEventListener("click",()=>MathEscapeGame.toggleSound());
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("modal-backdrop").classList.contains("open"))GameUI.closeModal();});
+ $("rules-button").addEventListener("click",()=>$("how-button").click());
+ $("restart-button").addEventListener("click",()=>GameUI.modal({title:"Reiniciar aventura?",symbol:"↻",content:"<p>O progresso desta demonstração será reiniciado e você voltará ao menu inicial.</p>",actions:[{label:"Continuar explorando"},{label:"Reiniciar",primary:true,onClick:()=>GameUI.showScreen("menu-screen")}]}));
+});
